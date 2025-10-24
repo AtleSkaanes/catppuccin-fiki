@@ -1,0 +1,137 @@
+/* ==UserStyle==
+@name fklub.dk Catppuccin
+@namespace github.com/AtleSkaanes/catppuccin-fiki
+@homepageURL https://github.com/AtleSkaanes/catppuccin-fiki
+@version 1.0.0
+@updateURL https://github.com/AtleSkaanes/catppuccin-fiki/raw/main/catppuccin.user.less
+@description Soothing pastel theme for fklub.dk
+@author Atle Skaanes Ahrenfeldt
+@license MIT
+
+@preprocessor less
+@var select lightFlavor "Light Flavor" ["latte:Latte*", "frappe:Frappé", "macchiato:Macchiato", "mocha:Mocha"]
+@var select darkFlavor "Dark Flavor" ["latte:Latte", "frappe:Frappé", "macchiato:Macchiato", "mocha:Mocha*"]
+@var select accentColor "Accent" ["rosewater:Rosewater", "flamingo:Flamingo", "pink:Pink", "mauve:Mauve", "red:Red", "maroon:Maroon", "peach:Peach", "yellow:Yellow", "green:Green", "teal:Teal", "blue:Blue", "sapphire:Sapphire*", "sky:Sky", "lavender:Lavender", "subtext0:Gray"]
+==/UserStyle== */
+
+@import "https://userstyles.catppuccin.com/lib/lib.less";
+@-moz-document domain("fklub.dk") {
+    :root {
+        @media (prefers-color-scheme: light) {
+            #catppuccin(@lightFlavor);
+        }
+        @media (prefers-color-scheme: dark) {
+            #catppuccin(@darkFlavor);
+        }
+    }
+
+    #catppuccin(@flavor) {
+        #lib.palette();
+        #lib.defaults();
+
+        body {
+            background-color: @crust;
+
+            & > div {
+                color: @text;
+                background-color: @base;
+            }
+        }
+
+        div#wrapper {
+            background-color: @base;
+            border-color: @base;
+        }
+
+        .dokuwiki {
+            background-color: @base;
+
+            div.right_sidebar {
+                border-color: @surface1 !important;
+
+                h1 {
+                    color: @text;
+                    background-color: @surface2;
+                }
+            }
+
+            aside.sidebar_box {
+                border-color: @surface1;
+            }
+
+            input.edit {
+                background: @base !important;
+                border-color: @overlay1;
+                color: @text;
+            }
+
+            input.edit::placeholder {
+                color: @overlay1 !important;
+                opacity: 1;
+            }
+
+            button {
+                background: @surface2 !important;
+                border-color: @overlay2;
+                color: @text;
+            }
+
+            a.wikilink1,
+            a.wikilink2 {
+                color: @accent !important;
+                border-color: @accent !important;
+            }
+
+            a.urlextern:link {
+                color: @accent;
+            }
+
+            a.action {
+                color: @overlay2;
+            }
+
+            .search_hit {
+                background-color: @yellow;
+                color: @base;
+            }
+
+            .li {
+                color: @text !important;
+            }
+
+            .bar {
+                border-color: @surface1;
+            }
+
+            h2,
+            h1 {
+                border-color: @surface1;
+                padding-bottom: .5em;
+            }
+
+            * {
+                color: @text;
+            }
+        }
+
+        div.header {
+            background-color: @accent !important;
+            border-color: @accent;
+        }
+        div.footerinc {
+            background-color: @base !important;
+            border-color: @base;
+        }
+
+        .header .logo a,
+        .header .pagename a,
+        .header .pagename {
+            color: @base !important;
+        }
+
+        a:link,
+        a:visited {
+            color: @accent;
+        }
+    }
+}
