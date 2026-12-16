@@ -2,7 +2,7 @@
 @name fklub.dk Catppuccin
 @namespace github.com/AtleSkaanes/catppuccin-fiki
 @homepageURL https://github.com/AtleSkaanes/catppuccin-fiki
-@version 1.0.0
+@version 1.1.0
 @updateURL https://github.com/AtleSkaanes/catppuccin-fiki/raw/refs/heads/main/catppuccin.user.less
 @description Soothing pastel theme for fklub.dk
 @author Atle Skaanes Ahrenfeldt
@@ -132,6 +132,10 @@
         a:link,
         a:visited {
             color: @accent;
+        }
+        
+        table.sdl-table th:first-child, table.sdl-table tbody tr:not(#empty-row) > td:first-child {
+            background-color: @base !important;
         }
     }
 }
